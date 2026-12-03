@@ -32,6 +32,11 @@ if (Tem rtk) {
   else { Aviso "existe um 'rtk', mas 'rtk gain' falhou: provavelmente é o Rust Type Kit, não o Rust Token Killer" }
   if ((Test-Path $settings) -and (Select-String -Path $settings -Pattern 'rtk' -SimpleMatch -Quiet)) { Ok 'RTK: gancho registrado no Claude Code' }
   else { Aviso "RTK: gancho não encontrado no settings.json (rode 'rtk init -g')" }
+  if (Get-Command bash -ErrorAction SilentlyContinue) {
+    $rtkBash = & bash -lc 'command -v rtk' 2>$null
+    if ($LASTEXITCODE -eq 0 -and $rtkBash) { Ok 'RTK: encontrado pelo bash (ganchos do agente)' }
+    else { Aviso "RTK: o bash não acha o rtk, e os ganchos vão falhar com 'rtk: command not found'. Feche e abra o editor e o terminal; se continuar, coloque no PATH do bash a pasta $(Split-Path (Get-Command rtk).Source)" }
+  }
 } else { Falta 'RTK' }
 if (-not (Tem rg)) { Aviso 'ripgrep não encontrado (o RTK recomenda: winget install BurntSushi.ripgrep.MSVC)' }
 
