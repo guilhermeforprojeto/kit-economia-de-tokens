@@ -28,7 +28,7 @@ Check only: `bash scripts/verificar.sh` or `scripts\verificar.ps1` (read-only).
 | [RTK](https://github.com/rtk-ai/rtk) | Compresses terminal command output |
 | [Headroom](https://github.com/headroomlabs-ai/headroom) | Compresses context; `--code-graph` maps the codebase |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Makes the agent reuse code instead of writing new code |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across sessions |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across sessions (replaces Claude Code's native auto memory, which the guide turns off) |
 | [SkillSpector](https://github.com/NVIDIA/SkillSpector) | Checks whether a skill is safe before you install it |
 
 Not included, and why: [docs/descartados.md](docs/descartados.md) (OmniRoute, Claude Code Router, Caveman, Graphify, Graft). Docs are in Portuguese; the AI reads them in any language.
