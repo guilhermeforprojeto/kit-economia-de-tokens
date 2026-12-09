@@ -13,6 +13,7 @@ Referência completa: https://github.com/guilhermeforprojeto/kit-economia-de-tok
 - Não mexa em código, git ou arquivos de projeto. Não peça chaves nem senhas.
 - Não reinicie o agente com tarefa em andamento.
 - Nunca instale OmniRoute, Claude Code Router, Caveman, Graphify, Graft/Trail ou `headroom --memory` junto com o claude-mem.
+- Uma memória só: com o claude-mem, a Auto-memory nativa do Claude Code fica desligada.
 
 ## Ordem
 
@@ -31,7 +32,8 @@ Referência completa: https://github.com/guilhermeforprojeto/kit-economia-de-tok
    - Se o usuário instalou o Headroom como serviço fixo, a variável `ANTHROPIC_BASE_URL` fica nas variáveis do usuário e vale até quando ele abre só `claude`. Explique isso e mostre como desfazer, se ele pedir.
 5. **Ponytail** (no Claude Code, uma linha por vez): `/plugin marketplace add DietrichGebert/ponytail` e `/plugin install ponytail@ponytail`. Liga com `/ponytail`, desliga com `/ponytail off`.
 6. **claude-mem**: `/plugin marketplace add thedotmack/claude-mem` e `/plugin install claude-mem` (nunca `npm i -g`). Conferir com `npx claude-mem doctor`.
+   - Com OK, desligue a memória automática nativa: `/memory` → Auto-memory → `off` (grava `"autoMemoryEnabled": false` no `~/.claude/settings.json`, global). Sem isso, o agente carrega duas memórias em toda sessão.
 7. **Privacidade** (com OK): `npx claude-mem telemetry disable`; `HEADROOM_BEACON=off` e `HEADROOM_UPDATE_CHECK=off` como variáveis do usuário.
-8. **Relatório**: o que instalou, o que já existia, o que precisa de reinício e como abrir o agente agora. No Windows, diga se o teste do `rtk` pelo bash passou.
+8. **Relatório**: diga se a Auto-memory nativa está `off`; o que instalou, o que já existia, o que precisa de reinício e como abrir o agente agora. No Windows, diga se o teste do `rtk` pelo bash passou.
 
 Comece pelo diagnóstico.
