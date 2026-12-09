@@ -43,14 +43,14 @@ Os scripts só leem; não instalam nem alteram nada.
 | [RTK](https://github.com/rtk-ai/rtk) | Enxuga a saída de comandos de terminal | O que o agente lê do terminal |
 | [Headroom](https://github.com/headroomlabs-ai/headroom) | Comprime o contexto antes de chegar ao modelo; com `--code-graph`, mapeia o código | O que o agente lê em geral |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Faz o agente reaproveitar código em vez de escrever do zero | O que o agente escreve |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Memória entre sessões | Explicar tudo de novo a cada sessão |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Memória entre sessões (substitui a Auto-memory nativa do Claude Code, que o roteiro desliga) | Explicar tudo de novo a cada sessão |
 | [SkillSpector](https://github.com/NVIDIA/SkillSpector) | Confere se uma skill é segura antes de instalar | Segurança, não tokens |
 
 Detalhes, privacidade e como desfazer cada uma: [docs/ferramentas.md](docs/ferramentas.md). Outros agentes: [docs/outros-agentes.md](docs/outros-agentes.md).
 
 ## O que não instalar
 
-OmniRoute, Claude Code Router, Caveman, Graphify, Graft e a memória própria do Headroom ficam de fora. Os motivos estão em [docs/descartados.md](docs/descartados.md): alguns mandam seu código para provedores desconhecidos, outros só duplicam o que o kit já faz.
+OmniRoute, Claude Code Router, Caveman, Graphify, Graft e a memória própria do Headroom ficam de fora. A memória automática nativa do Claude Code também é desligada quando o claude-mem entra: duas memórias só repetem contexto. Os motivos estão em [docs/descartados.md](docs/descartados.md): alguns mandam seu código para provedores desconhecidos, outros só duplicam o que o kit já faz.
 
 ## Expectativa realista
 

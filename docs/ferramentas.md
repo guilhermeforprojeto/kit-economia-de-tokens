@@ -59,8 +59,9 @@ Comandos conferidos em 2026-12-03 nas páginas oficiais. Se algum mudou, vale o 
   ```
   Ou, para vários agentes de uma vez: `npx claude-mem install`. **Não use** `npm install -g claude-mem`: instala só a biblioteca, sem os ganchos.
 - **Verificar / consertar:** `npx claude-mem doctor`.
+- **Desligue a memória nativa do Claude Code:** o Claude Code tem uma memória automática própria (Auto-memory), ligada por padrão. Com as duas ligadas, cada sessão recebe duas memórias, uma repetindo a outra. Depois de instalar o claude-mem, no Claude Code: `/memory` → Auto-memory → `off`. Isso grava `"autoMemoryEnabled": false` no `~/.claude/settings.json` e vale para todos os projetos. Os `CLAUDE.md` continuam funcionando normalmente; só a memória automática para.
 - **Privacidade:** os dados ficam em `~/.claude-mem`. Estatísticas anônimas vêm **ligadas**: desligue com `npx claude-mem telemetry disable`. O Cloud Sync é opcional e envia a memória para fora; deixe desligado em projetos com dados de clientes.
-- **Desfazer:** `/plugin uninstall claude-mem` (a pasta `~/.claude-mem` fica; apague só se quiser perder a memória).
+- **Desfazer:** `/plugin uninstall claude-mem` (a pasta `~/.claude-mem` fica; apague só se quiser perder a memória). Se tirar o claude-mem, ligue de novo a Auto-memory em `/memory`.
 - **Licença:** Apache-2.0 · [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 
 ## 6. SkillSpector: confira antes de instalar

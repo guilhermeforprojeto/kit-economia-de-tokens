@@ -10,5 +10,6 @@ Ferramentas populares que aparecem em vídeos de "economize tokens", avaliadas p
 | **Graphify** | Mapa do código, como o codebase-memory-mcp que o Headroom já liga. Gasta tokens ao ler arquivos que não são código. |
 | **Graft / Trail-code** | Também mapa do código; as descrições do mapa usam um modelo pago. Duplicaria o `--code-graph`. |
 | **`headroom wrap ... --memory`** | Memória própria do Headroom. Com o claude-mem, seriam duas memórias injetando contexto. |
+| **Auto-memory nativa do Claude Code junto com o claude-mem** | Não é instalada, vem ligada. Com o claude-mem, desligue em `/memory` → Auto-memory → `off` para não ter duas memórias. |
 
 Regra geral: antes de instalar qualquer skill ou plugin novo, rode `skillspector scan <link> --no-llm`.
