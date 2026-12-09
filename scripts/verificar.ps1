@@ -47,7 +47,12 @@ if ($beacon -eq 'off' -or $dnt -eq '1' -or $env:HEADROOM_BEACON -eq 'off' -or $e
 else { Aviso 'Headroom: sinal anônimo ligado (defina HEADROOM_BEACON=off)' }
 
 if (Plugin 'ponytail') { Ok 'Ponytail (plugin do Claude Code)' } else { Falta 'Ponytail' }
-if ((Plugin 'claude-mem') -or (Test-Path (Join-Path $env:USERPROFILE '.claude-mem'))) { Ok 'claude-mem' } else { Falta 'claude-mem' }
+if ((Plugin 'claude-mem') -or (Test-Path (Join-Path $env:USERPROFILE '.claude-mem'))) {
+  Ok 'claude-mem'
+  $autoOff = ($env:CLAUDE_CODE_DISABLE_AUTO_MEMORY -eq '1') -or ((Test-Path $settings) -and (Select-String -Path $settings -Pattern '"autoMemoryEnabled"\s*:\s*false' -Quiet))
+  if ($autoOff) { Ok 'Memória nativa do Claude Code desligada (uma memória só)' }
+  else { Aviso 'Memória nativa do Claude Code (Auto-memory) ligada junto com o claude-mem: desligue em /memory -> Auto-memory -> off' }
+} else { Falta 'claude-mem' }
 
 if (Tem skillspector) { Ok "SkillSpector $(Versao skillspector --version)" } else { Falta 'SkillSpector' }
 
