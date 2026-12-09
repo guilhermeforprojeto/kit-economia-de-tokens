@@ -34,7 +34,12 @@ if [ "${HEADROOM_BEACON:-}" = "off" ] || [ "${DO_NOT_TRACK:-}" = "1" ] || [ "${H
 else aviso "Headroom: sinal anônimo ligado (defina HEADROOM_BEACON=off)"; fi
 
 plugin ponytail && ok "Ponytail (plugin do Claude Code)" || falta "Ponytail"
-if plugin claude-mem || [ -d "$HOME/.claude-mem" ]; then ok "claude-mem"; else falta "claude-mem"; fi
+if plugin claude-mem || [ -d "$HOME/.claude-mem" ]; then
+  ok "claude-mem"
+  if [ "${CLAUDE_CODE_DISABLE_AUTO_MEMORY:-}" = "1" ] || { [ -f "$HOME/.claude/settings.json" ] && grep -Eq '"autoMemoryEnabled"[[:space:]]*:[[:space:]]*false' "$HOME/.claude/settings.json"; }; then
+    ok "Memória nativa do Claude Code desligada (uma memória só)"
+  else aviso "Memória nativa do Claude Code (Auto-memory) ligada junto com o claude-mem: desligue em /memory -> Auto-memory -> off"; fi
+else falta "claude-mem"; fi
 
 tem skillspector && ok "SkillSpector $(versao skillspector --version)" || falta "SkillSpector"
 
